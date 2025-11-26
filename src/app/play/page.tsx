@@ -135,9 +135,9 @@ export default function PlayPage() {
     <div className="mx-auto flex max-w-5xl flex-col gap-8 px-4 py-10">
       <div className="flex flex-col items-center gap-4">
         {!loaded ? (
-          <div className="h-[500px] w-[350px] rounded-2xl border border-neutral-800 bg-neutral-900/70" />
+          <div className="h-[500px] w-[350px] rounded-2xl border border-border bg-card/70" />
         ) : (
-          <canvas ref={canvasRef} className="h-[500px] w-[350px] rounded-2xl border border-neutral-800 bg-neutral-900" />
+          <canvas ref={canvasRef} className="h-[500px] w-[350px] rounded-2xl border border-border bg-card" />
         )}
         <p className="text-sm text-neutral-400">
           {t("play.attempts")}: {tries.length} / {MAX_TRIES}
@@ -145,9 +145,9 @@ export default function PlayPage() {
       </div>
 
       <div className="mx-auto flex w-full max-w-xl flex-col gap-4">
-        <div className="flex items-center justify-between text-sm text-neutral-400">
+        <div className="flex items-center justify-between text-sm text-muted-foreground">
           <span>{t("play.type")}</span>
-          {loading && <span className="text-xs text-neutral-500">{t("play.loading")}</span>}
+          {loading && <span className="text-xs text-muted-foreground">{t("play.loading")}</span>}
         </div>
         <Popover
           open={openCombo && !!search && results.length > 0 && !apiMissing}
@@ -168,7 +168,7 @@ export default function PlayPage() {
                 }}
                 placeholder={apiMissing ? t("play.missingKey") : t("play.placeholder")}
                 disabled={apiMissing || tries.length >= MAX_TRIES}
-                className="w-full border-neutral-800 bg-neutral-900 text-neutral-50"
+                className="w-full border-border bg-card text-foreground"
               />
             </div>
           </PopoverTrigger>
@@ -224,7 +224,7 @@ export default function PlayPage() {
       </div>
 
       <Dialog open={dialog} onOpenChange={setDialog}>
-        <DialogContent className="border-neutral-800 bg-neutral-950">
+        <DialogContent className="border-border bg-background">
           <DialogHeader>
             <DialogTitle>{isWon ? t("play.dialog.win") : t("play.dialog.lose")}</DialogTitle>
             <DialogDescription>

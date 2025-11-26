@@ -26,13 +26,13 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={`${geistSans.variable} ${geistMono.variable} antialiased bg-neutral-950 text-neutral-50`}>
+      <body className={`${geistSans.variable} ${geistMono.variable} antialiased bg-[#0b0b1a] text-[#f4f2ff]`}>
         <Providers>
           <div className="min-h-screen flex flex-col">
             <AppHeader />
             <main className="flex-1">{children}</main>
-            <footer className="border-t border-neutral-800 bg-neutral-950/80">
-              <div className="mx-auto max-w-5xl px-4 py-6 text-sm text-neutral-400">
+            <footer className="border-t border-border bg-background/80">
+              <div className="mx-auto max-w-5xl px-4 py-6 text-sm text-muted-foreground">
                 © {new Date().getFullYear()} MoviXel
               </div>
             </footer>
